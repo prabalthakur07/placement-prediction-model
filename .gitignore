@@ -1,6 +1,7 @@
 # Python environments
 ml_env/
 venv/
+.venv/
 .env
 
 # Jupyter temporary files
