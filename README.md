@@ -4,9 +4,9 @@ An introductory machine-learning project exploring how academic performance and 
 
 ## Project status
 
-**In progress - dataset loading and exploratory data analysis**
+**In progress - exploratory data analysis and baseline model**
 
-The notebook downloads the source dataset with KaggleHub, inspects its structure and missing values, and visualizes placement counts and the relationship between CGPA and resume score.
+The notebook loads the dataset, explores placement outcomes, standardizes the input features, trains a logistic-regression classifier, calculates test accuracy, and plots a decision boundary. It saves the trained classifier as `notebook/model.pkl`. The scaler is not saved with the classifier, so the pickle is not yet a standalone prediction pipeline.
 
 ## Dataset
 
@@ -26,7 +26,8 @@ placement_prediction/
 │   ├── placement.csv
 │   └── student.csv
 ├── notebook/
-│   └── placement.ipynb
+│   ├── placement.ipynb
+│   └── model.pkl
 ├── .gitignore
 └── README.md
 ```
@@ -59,7 +60,7 @@ Python 3.12 is the project's current environment.
 3. Install the notebook dependencies:
 
    ```bash
-   python -m pip install pandas matplotlib seaborn kagglehub jupyter
+   python -m pip install pandas matplotlib seaborn kagglehub jupyter scikit-learn mlxtend
    ```
 
 4. Open `notebook/placement.ipynb` in Jupyter or VS Code and run its cells from top to bottom. The notebook uses KaggleHub to download the dataset. Kaggle authentication may be required; configure it locally and never commit credentials.
@@ -72,13 +73,14 @@ The notebook copies the downloaded CSV into `datasets/placement.csv`. Its relati
 - Review the distribution of placement outcomes.
 - Visualize CGPA against resume score, grouped by placement status.
 - Compare average CGPA and resume score for placed and not-placed students.
+- Train a logistic-regression baseline on standardized features using a 90/10 train/test split.
+- Calculate test accuracy and visualize the training data's decision boundary.
+- Save the fitted classifier to `notebook/model.pkl`.
 
 ## Planned next steps
 
-- Prepare and validate the data for modeling.
-- Split data into training and test sets.
-- Train classification models.
-- Evaluate model performance and use a trained model to make predictions.
+- Make evaluation reproducible and compare additional classification models.
+- Save the scaler together with the classifier and add a prediction workflow.
 
 ## Tools
 
@@ -86,4 +88,4 @@ Python 3.12 · Pandas · Matplotlib · Seaborn · KaggleHub · Jupyter Notebook
 
 ---
 
-This repository is a learning project and does not yet include a trained or evaluated placement prediction model.
+This repository is a learning project with an initial trained and evaluated baseline; it is not yet a production-ready prediction system.
